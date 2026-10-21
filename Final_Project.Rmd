@@ -1,0 +1,14 @@
+---
+title: "Final_Project"
+author: "Kira Bellon"
+date: "2026-10-21"
+output: 
+  html_document:
+    theme: "united"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+
