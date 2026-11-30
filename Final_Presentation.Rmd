@@ -37,7 +37,7 @@ MiteAbund <- read.csv("C:/Users/Noell/OneDrive/Documents/Senior Thesis/Undergrad
 - Stereoscopic Microscopes
 
 
-## Abundance Data Summary
+## Abundance Data Plotting
 
 ```{r , echo = TRUE}
 
@@ -71,7 +71,9 @@ ggplot(MiteAbund, aes(x = MiteCount, y = month_label, group = 1)) +
 
 - Change in abundance by month
 
-- October had the highest months
+- October had the highest abundance
+
+- July and November had the lowest
 
 
 ## Next Steps
@@ -81,3 +83,6 @@ ggplot(MiteAbund, aes(x = MiteCount, y = month_label, group = 1)) +
 - Summarize richness
 
 - Write a function for monthly comparison
+
+- Test statistical significance 
+
