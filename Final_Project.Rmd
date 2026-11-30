@@ -12,3 +12,38 @@ knitr::opts_chunk$set(echo = FALSE)
 ```
 
 
+# Packages and Data Loading
+
+```{r}
+library(ggplot2)
+library(lubridate)
+library(dplyr)
+
+MiteAbund <- read.csv("C:/Users/Noell/OneDrive/Documents/Senior Thesis/UndergradSumMiteData.csv")
+```
+
+# Abundance Plot
+
+```{r}
+month_order <- c("June", "July", "August", "September", "October", "November", "December")
+MiteAbund <- MiteAbund |>
+  mutate(date = mdy(SampleDate),
+         month_label = factor(format(date, "%B"), levels = month_order)) |>
+  arrange(month_label, date)
+
+ggplot(MiteAbund, aes(x = MiteCount, y = month_label, group = 1)) +
+  geom_point(color = "steelblue") +
+  scale_y_discrete(limits = rev(levels(MiteAbund$month_label)), drop = FALSE) +
+  labs(
+    title = "Mite Abundance Per Month",
+    x = "Mite Abundance",
+    y = "Month"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5, size = 16, face = "bold"),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 12)
+  )
+```
+

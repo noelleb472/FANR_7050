@@ -10,6 +10,8 @@ output:
 knitr::opts_chunk$set(echo = FALSE, warning = FALSE)
 
 library(ggplot2)
+library(lubridate)
+library(dplyr)
 
 MiteAbund <- read.csv("C:/Users/Noell/OneDrive/Documents/Senior Thesis/UndergradSumMiteData.csv")
 ```
@@ -35,25 +37,47 @@ MiteAbund <- read.csv("C:/Users/Noell/OneDrive/Documents/Senior Thesis/Undergrad
 - Stereoscopic Microscopes
 
 
-## Slide with R Output
+## Abundance Data Summary
 
-```{r cars, echo = TRUE}
-ggplot(MiteAbund, aes(x = MiteCount)) +
-  geom_histogram(bins = 30, fill = "lightsteelblue", color = "black") +
-  labs(title = "Mite Abundance",
-       x = "Mite Count",
-       y = "Frequency") +
+```{r , echo = TRUE}
+
+month_order <- c("June", "July", "August", "September", "October", "November", "December")
+
+MiteAbund <- MiteAbund |>
+  mutate(date = mdy(SampleDate),
+         month_label = factor(format(date, "%B"), levels = month_order)) |>
+  arrange(month_label, date)
+```
+
+```{r, echo = FALSE}
+ggplot(MiteAbund, aes(x = MiteCount, y = month_label, group = 1)) +
+  geom_point(color = "steelblue") +
+  scale_y_discrete(limits = rev(levels(MiteAbund$month_label)), drop = FALSE) +
+  labs(
+    title = "Mite Abundance Per Month",
+    x = "Mite Abundance",
+    y = "Month"
+  ) +
   theme_minimal() +
-  theme(text = element_text(family = "Times New Roman"),
-        plot.title = element_text(hjust = 0.5, size = 16, face = "bold"),
-        axis.title = element_text(size = 14),
-        axis.text.x = element_text(size = 12),
-        axis.text.y = element_text(size = 12))
+  theme(
+    plot.title = element_text(hjust = 0.5, size = 16, face = "bold"),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 12)
+  )
+
 ```
 
-## Slide with Plot
+## Conclusions
 
-```{r pressure}
-plot(pressure)
-```
+- Change in abundance by month
 
+- October had the highest months
+
+
+## Next Steps
+
+- Add richness dataset
+
+- Summarize richness
+
+- Write a function for monthly comparison
