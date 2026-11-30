@@ -7,7 +7,11 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = FALSE)
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE)
+
+library(ggplot2)
+
+MiteAbund <- read.csv("C:/Users/Noell/OneDrive/Documents/Senior Thesis/UndergradSumMiteData.csv")
 ```
 
 
@@ -34,7 +38,17 @@ knitr::opts_chunk$set(echo = FALSE)
 ## Slide with R Output
 
 ```{r cars, echo = TRUE}
-summary(cars)
+ggplot(MiteAbund, aes(x = MiteCount)) +
+  geom_histogram(bins = 30, fill = "lightsteelblue", color = "black") +
+  labs(title = "Mite Abundance",
+       x = "Mite Count",
+       y = "Frequency") +
+  theme_minimal() +
+  theme(text = element_text(family = "Times New Roman"),
+        plot.title = element_text(hjust = 0.5, size = 16, face = "bold"),
+        axis.title = element_text(size = 14),
+        axis.text.x = element_text(size = 12),
+        axis.text.y = element_text(size = 12))
 ```
 
 ## Slide with Plot
