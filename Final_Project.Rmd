@@ -20,6 +20,8 @@ library(lubridate)
 library(dplyr)
 
 MiteAbund <- read.csv("C:/Users/Noell/OneDrive/Documents/Senior Thesis/UndergradSumMiteData.csv")
+
+MiteRich <- read.csv("C:/Users/Noell/OneDrive/Documents/Senior Thesis/UndergradMorphoRich.csv")
 ```
 
 # Abundance Plot
@@ -45,5 +47,51 @@ ggplot(MiteAbund, aes(x = MiteCount, y = month_label, group = 1)) +
     axis.title = element_text(size = 14),
     axis.text = element_text(size = 12)
   )
+```
+
+# Richness Plot
+
+```{r}
+MiteRich <- MiteRich |>
+  mutate(date = mdy(SampleDate),
+         month_label = factor(format(date, "%B"), levels = month_order)) |>
+  arrange(month_label, date)
+
+ggplot(MiteRich, aes(x = Richness, y = Month, group = 1)) +
+  geom_point(color = "thistle3") +
+  scale_y_discrete(limits = rev(levels(MiteAbund$month_label)), drop = FALSE) +
+  labs(
+    title = "Mite Morphotype Richness by Month",
+    x = "Mite Morphotype Richness",
+    y = "Month"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5, size = 16, face = "bold"),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 12)
+  )
+  
+ggplot(MiteRich, aes(x = Richness)) +
+  geom_bar(fill = "thistle3") +
+  labs(
+    title = "Mite Richness Frequency by Month",
+    x = "Richness",
+    y = "Frequency"
+  ) +
+  facet_grid(MiteRich$Month) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5, siE = 16, face = "bold"),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 12)
+  )
+```
+
+
+# Abundance and Richness
+
+```{r}
+
 ```
 
