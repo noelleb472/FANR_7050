@@ -19,6 +19,7 @@ library(ggplot2)
 library(lubridate)
 library(dplyr)
 library(kableExtra)
+library(knitr)
 
 MiteAbund <- read.csv("C:/Users/Noell/OneDrive/Documents/Senior Thesis/UndergradSumMiteData.csv")
 
@@ -123,5 +124,28 @@ summary_tiers <- Month_Summary |>
       if_else(mean_abund > 5, "Medium", "Low")
     )
   )
+
+#For Loop
+months_vec <- levels(Mite_Clean$month_label)
+diag_list <- vector("list", length(months_vec))
+
+for (i in seq_along(months_vec)) {
+  m <- months_vec[i]
+  for_mite <- filter(Mite_Clean, month_label == m)
+  
+  na_abundance <- any(!is.na(for_mite$MiteCount))
+  na_richness <- any(!is.na(for_mite$Richness))
+  
+  diag_list[[i]] <- tibble(
+    month = m,
+    n_rows = nrow(for_mite),
+    abund_min = if(na_abundance) min(for_mite$MiteCount, na.rm = TRUE) else NA_real_,
+    abund_max = if(na_abundance) max(for_mite$MiteCount, na.rm = TRUE) else NA_real_,
+    rich_min = if(na_richness) min(for_mite$Richness, na.rm = TRUE) else NA_real_,
+    rich_max = if(na_richness) max(for_mite$Richness, na.rm = TRUE) else NA_real_
+    )
+}
+
+diag_df <- bind_rows(diag_list)
 ```
 
