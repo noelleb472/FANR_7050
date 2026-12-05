@@ -8,13 +8,12 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = FALSE)
+knitr::opts_chunk$set()
 ```
 
 
-# Packages and Data Loading
 
-```{r}
+```{r, include = FALSE}
 library(ggplot2)
 library(lubridate)
 library(dplyr)
@@ -28,7 +27,7 @@ MiteRich <- read.csv("C:/Users/Noell/OneDrive/Documents/Senior Thesis/UndergradM
 
 # Abundance Plot
 
-```{r}
+```{r, echo = FALSE}
 #Creating a factor for level order
 month_order <- c("June", "July", "August", "September", "October", "November", "December")
 
@@ -58,7 +57,7 @@ ggplot(MiteAbund, aes(x = MiteCount, y = month_label, group = 1)) +
 
 # Richness Plot
 
-```{r}
+```{r, echo = FALSE}
 #Adding a column
 #Reordering a factor
 MiteRich <- MiteRich |>
@@ -85,7 +84,7 @@ ggplot(MiteRich, aes(x = Richness)) +
 
 # Abundance and Richness
 
-```{r}
+```{r, echo = FALSE}
 #Joining datasets
 MiteTotal <- MiteAbund |>
   full_join(MiteRich, by = c("TagNumber", "Species", "Month"))
@@ -114,7 +113,10 @@ kable(
   col.names = c("Month", "Average Abundance", "Average Richness", "Abundance SD", "Richness SD", "Observations"),
   digits = 2
 )
+```
 
+
+```{r, echo = FALSE}
 #If Statement
 summary_tiers <- Month_Summary |>
   mutate(
