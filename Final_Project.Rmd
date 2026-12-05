@@ -113,5 +113,15 @@ kable(
   col.names = c("Month", "Average Abundance", "Average Richness", "Abundance SD", "Richness SD", "Observations"),
   digits = 2
 )
+
+#If Statement
+summary_tiers <- Month_Summary |>
+  mutate(
+    tier_mean_abund = if_else(
+      mean_abund > 10,
+      "High",
+      if_else(mean_abund > 5, "Medium", "Low")
+    )
+  )
 ```
 
