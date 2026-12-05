@@ -18,6 +18,7 @@ knitr::opts_chunk$set(echo = FALSE)
 library(ggplot2)
 library(lubridate)
 library(dplyr)
+library(kableExtra)
 
 MiteAbund <- read.csv("C:/Users/Noell/OneDrive/Documents/Senior Thesis/UndergradSumMiteData.csv")
 
@@ -94,6 +95,23 @@ Mite_Clean <- MiteTotal |>
   select(-X.y, -month_label.y) |>
   rename(x = X.x, month_label = month_label.x)
 
+#Sumarizing Data by Group
+Month_Summary <- Mite_Clean |>
+  group_by(month_label) |>
+  summarize(
+    mean_abund = mean(MiteCount, na.rm = TRUE),
+    mean_rich = mean(Richness, na.rm = TRUE),
+    sd_abund = sd(MiteCount, na.rm = TRUE),
+    sd_rich = sd(Richness, na.rm = TRUE),
+    n_obs = n(),
+    .groups = "drop"
+  )
 
+#Table
+kable(
+  Month_Summary,
+  col.names = c("Month", "Average Abundance", "Average Richness", "Abundance SD", "Richness SD", "Observations"),
+  digits = 2
+)
 ```
 
