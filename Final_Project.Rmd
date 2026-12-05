@@ -27,12 +27,17 @@ MiteRich <- read.csv("C:/Users/Noell/OneDrive/Documents/Senior Thesis/UndergradM
 # Abundance Plot
 
 ```{r}
+#Creating a factor for level order
 month_order <- c("June", "July", "August", "September", "October", "November", "December")
+
+#Adding new columns
+#Reordering factor levels
 MiteAbund <- MiteAbund |>
   mutate(date = mdy(SampleDate),
          month_label = factor(format(date, "%B"), levels = month_order)) |>
   arrange(month_label, date)
 
+#Plot 1 (scatterplot)
 ggplot(MiteAbund, aes(x = MiteCount, y = month_label, group = 1)) +
   geom_point(color = "steelblue") +
   scale_y_discrete(limits = rev(levels(MiteAbund$month_label)), drop = FALSE) +
@@ -52,37 +57,24 @@ ggplot(MiteAbund, aes(x = MiteCount, y = month_label, group = 1)) +
 # Richness Plot
 
 ```{r}
+#Adding a column
+#Reordering a factor
 MiteRich <- MiteRich |>
-  mutate(date = mdy(SampleDate),
-         month_label = factor(format(date, "%B"), levels = month_order)) |>
-  arrange(month_label, date)
+  mutate(month_label = factor(Month, levels = month_order)) |>
+  arrange(month_label)
 
-ggplot(MiteRich, aes(x = Richness, y = Month, group = 1)) +
-  geom_point(color = "thistle3") +
-  scale_y_discrete(limits = rev(levels(MiteAbund$month_label)), drop = FALSE) +
+#plot 2 (bar chart)
+ggplot(MiteRich, aes(x = Richness)) +
+  geom_bar(fill = "thistle3") +
+  facet_wrap(~month_label, drop = FALSE) +
   labs(
-    title = "Mite Morphotype Richness by Month",
-    x = "Mite Morphotype Richness",
-    y = "Month"
+    title = "Mite Morphotype Richness Frequency by Month",
+    x = "Richness",
+    y = "Frequency"
   ) +
   theme_minimal() +
   theme(
     plot.title = element_text(hjust = 0.5, size = 16, face = "bold"),
-    axis.title = element_text(size = 14),
-    axis.text = element_text(size = 12)
-  )
-  
-ggplot(MiteRich, aes(x = Richness)) +
-  geom_bar(fill = "thistle3") +
-  labs(
-    title = "Mite Richness Frequency by Month",
-    x = "Richness",
-    y = "Frequency"
-  ) +
-  facet_grid(MiteRich$Month) +
-  theme_minimal() +
-  theme(
-    plot.title = element_text(hjust = 0.5, siE = 16, face = "bold"),
     axis.title = element_text(size = 14),
     axis.text = element_text(size = 12)
   )
@@ -92,6 +84,16 @@ ggplot(MiteRich, aes(x = Richness)) +
 # Abundance and Richness
 
 ```{r}
+#Joining datasets
+MiteTotal <- MiteAbund |>
+  full_join(MiteRich, by = c("TagNumber", "Species", "Month"))
+
+#Cleaning the Data
+#Selecting columns to remove
+Mite_Clean <- MiteTotal |>
+  select(-X.y, -month_label.y) |>
+  rename(x = X.x, month_label = month_label.x)
+
 
 ```
 
